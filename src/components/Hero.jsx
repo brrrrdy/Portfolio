@@ -3,7 +3,7 @@ import { useLanguage } from "../contexts/languageContext";
 import heroContent from "../content/hero.json";
 import tomImage from "../assets/images/heroTom.webp";
 import tomDeporImage from "../assets/images/heroTomDepor.webp";
-import tomCvPdf from "../assets/images/docs/tomalvarezcv.pdf";
+import { Link } from "react-router-dom";
 import useLastFmTrack from "./useLastFmTrack";
 
 const colors = ["red", "orange", "purple", "green", "blue", "yellow"];
@@ -194,12 +194,7 @@ function Hero() {
             </div>
 
             <div className="link-content">
-              <a
-                href={tomCvPdf}
-                className="btn-primary"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <Link to="/contact" className="btn-primary">
                 <span>{content.headerLink}</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -208,9 +203,9 @@ function Hero() {
                   fill="currentColor"
                   viewBox="0 -960 960 960"
                 >
-                  <path d="M440-240v-368L296-464l-56-56 240-240 240 240-56 56-144-144v368z" />
+                  <path d="M240-520h368L464-664l56-56 240 240-240 240-56-56 144-144H240z" />
                 </svg>
-              </a>
+              </Link>
               <a
                 href="https://www.linkedin.com/in/tom-alvarez-ryan-80423951/"
                 className="btn-primary btn-secondary"

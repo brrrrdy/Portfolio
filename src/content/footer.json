@@ -4,6 +4,7 @@
     "about": "about me",
     "projects": "projects",
     "toolkit": "toolkit",
+    "caseStudies": "case studies",
     "contact": "contact",
     "connect": "connect"
   },
@@ -12,6 +13,7 @@
     "about": "sobre mí",
     "projects": "proyectos",
     "toolkit": "herramientas",
+    "caseStudies": "casos de estudio",
     "contact": "contacto",
     "connect": "conectar"
   },
@@ -20,6 +22,7 @@
     "about": "sobre min",
     "projects": "proxectos",
     "toolkit": "ferramentas",
+    "caseStudies": "casos de estudo",
     "contact": "contacto",
     "connect": "conectar"
   }

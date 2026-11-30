@@ -1,0 +1,311 @@
+{
+  "pageCopy": {
+    "en": {
+      "pageTitle": "case studies",
+      "intro": "some of the projects I've worked on, why I made the decisions I did and what I'd do differently if I had the chance.",
+      "role": "Role",
+      "year": "Year",
+      "stack": "Stack",
+      "challenge": "the challenge",
+      "approach": "my approach",
+      "outcome": "outcome",
+      "viewLive": "view live",
+      "viewCode": "view code",
+      "empty": "Case studies are on their way, check back soon!",
+      "screenshots": "materials and visuals",
+      "enlarge": "Enlarge screenshot",
+      "close": "Close",
+      "previous": "Previous screenshot",
+      "next": "Next screenshot"
+    },
+    "es": {
+      "pageTitle": "casos de estudio",
+      "intro": "algunos de los proyectos en los que he trabajado, por qué tomé las decisiones que tomé y qué haría de otra forma si tuviera la oportunidad.",
+      "role": "Rol",
+      "year": "Año",
+      "stack": "Tecnologías",
+      "challenge": "el reto",
+      "approach": "mi enfoque",
+      "outcome": "resultado",
+      "viewLive": "ver en vivo",
+      "viewCode": "ver código",
+      "empty": "¡Los casos de estudio están en camino, vuelve pronto!",
+      "screenshots": "materiales y recursos visuales",
+      "enlarge": "Ampliar captura",
+      "close": "Cerrar",
+      "previous": "Captura anterior",
+      "next": "Captura siguiente"
+    },
+    "gz": {
+      "pageTitle": "casos de estudo",
+      "intro": "algúns dos proxectos nos que traballei, por que tomei as decisións que tomei e que faría doutro xeito se tivese a oportunidade.",
+      "role": "Rol",
+      "year": "Ano",
+      "stack": "Tecnoloxías",
+      "challenge": "o reto",
+      "approach": "o meu enfoque",
+      "outcome": "resultado",
+      "viewLive": "ver en vivo",
+      "viewCode": "ver código",
+      "empty": "Os casos de estudo están en camiño, volve pronto!",
+      "screenshots": "materiais e recursos visuais",
+      "enlarge": "Ampliar captura",
+      "close": "Pechar",
+      "previous": "Captura anterior",
+      "next": "Captura seguinte"
+    }
+  },
+  "caseStudies": [
+    {
+      "projectId": 12,
+      "slug": "pickup",
+      "role": {
+        "en": "founder and solo-dev",
+        "es": "fundador y desarrollador en solitario",
+        "gz": "fundador e desenvolvedor en solitario"
+      },
+      "challenge": {
+        "en": "casual sport is surprisingly hard to organise! In my local padel community in Monforte de Lemos, games are usually arranged over group chats, mostly in WhatsApp, and they often fell apart at the last minute. They are also hard to find if you weren't already in the right group. Most existing apps focus on competition, with rankings, leagues and skill levels, which puts off players who just want a relaxed game. I wanted to build something for them - a simple way to find a casual game nearby or start one, with no gatekeeping.",
+        "es": "¡el deporte informal es sorprendentemente difícil de organizar! En mi comunidad local de pádel en Monforte de Lemos, los partidos se suelen organizar en chats de grupo, sobre todo en WhatsApp, y a menudo se caían a última hora. Además, son difíciles de encontrar si no estabas ya en el grupo adecuado. La mayoría de las apps existentes se centran en la competición, con rankings, ligas y niveles, lo que echa para atrás a los jugadores que solo quieren un partido tranquilo. Quería crear algo para ellos: una forma sencilla de encontrar un partido informal cerca o crear uno, sin barreras.",
+        "gz": "o deporte informal é sorprendentemente difícil de organizar! Na miña comunidade local de pádel en Monforte de Lemos, os partidos adoitan organizarse en chats de grupo, sobre todo en WhatsApp, e a miúdo caían no último momento. Ademais, son difíciles de atopar se non estabas xa no grupo axeitado. A maioría das apps existentes céntranse na competición, con rankings, ligas e niveis, o que bota para atrás aos xogadores que só queren un partido tranquilo. Quería crear algo para eles: unha forma sinxela de atopar un partido informal preto ou crear un, sen barreiras."
+      },
+      "approach": {
+        "en": "I treated pickup like any product I've worked on, using the UX and product experience built up over the course of my career. I started with research, talking to players about how they organised games and what made them fall through. What they told me set the priorities for the first release and the order of the main journey, which starts with location, since that decides which sports and courts are available.\n\nI designed the interface and wrote the copy at the same time, so I could test the words and layout together. I built the app in React Native, Expo and TypeScript, with a PostgreSQL database on Supabase, and designed the schema around how people play, with regular groups, line-ups that change and games kept private to the people invited. It's still in iterative development. I put each version in front of real players and change it based on how they use it.\n\nI also use pickup as a sandbox for working with AI tools. I build with AI coding agents and check their work with project instructions, tests and my own code review. When I caught an agent rewriting a test to make it pass, I reverted the change, fixed the bug and added a rule that tests only change when the requirement changes. I'm now building an LLM feature that helps players find a game by describing what they want in plain language, such as \"a relaxed padel game near me this weekend\". I'll test it with users in a later release.",
+        "es": "Traté pickup como cualquier producto en el que he trabajado, aprovechando la experiencia en UX y producto que he acumulado a lo largo de mi carrera. Empecé con investigación, hablando con jugadores sobre cómo organizaban los partidos y qué hacía que se cayeran. Lo que me contaron marcó las prioridades de la primera versión y el orden del recorrido principal, que empieza por la ubicación, ya que es lo que determina qué deportes y pistas hay disponibles.\n\nDiseñé la interfaz y escribí los textos a la vez, para poder probar las palabras y el diseño juntos. Desarrollé la app con React Native, Expo y TypeScript, con una base de datos PostgreSQL en Supabase, y diseñé el esquema en torno a cómo juega la gente: grupos habituales, alineaciones que cambian y partidos privados solo para las personas invitadas. Sigue en desarrollo iterativo. Pongo cada versión delante de jugadores reales y la cambio según cómo la usan.\n\nTambién uso pickup como entorno de pruebas para trabajar con herramientas de IA. Desarrollo con agentes de programación de IA y reviso su trabajo con instrucciones del proyecto, tests y mi propia revisión de código. Cuando pillé a un agente reescribiendo un test para que pasara, revertí el cambio, arreglé el bug y añadí una regla: los tests solo cambian cuando cambia el requisito. Ahora estoy desarrollando una función con un LLM que ayuda a los jugadores a encontrar un partido describiendo lo que quieren en lenguaje natural, como \"un partido de pádel tranquilo cerca de mí este fin de semana\". La probaré con usuarios en una versión posterior.",
+        "gz": "Tratei pickup como calquera produto no que traballei, aproveitando a experiencia en UX e produto que acumulei ao longo da miña carreira. Comecei coa investigación, falando con xogadores sobre como organizaban os partidos e que facía que se caesen. O que me contaron marcou as prioridades da primeira versión e a orde do percorrido principal, que comeza pola localización, xa que é o que determina que deportes e pistas hai dispoñibles.\n\nDeseñei a interface e escribín os textos á vez, para poder probar as palabras e o deseño xuntos. Desenvolvín a app con React Native, Expo e TypeScript, cunha base de datos PostgreSQL en Supabase, e deseñei o esquema arredor de como xoga a xente: grupos habituais, aliñacións que cambian e partidos privados só para as persoas convidadas. Segue en desenvolvemento iterativo. Poño cada versión diante de xogadores reais e cámbioa segundo como a usan.\n\nTamén uso pickup como contorno de probas para traballar con ferramentas de IA. Desenvolvo con axentes de programación de IA e reviso o seu traballo con instrucións do proxecto, tests e a miña propia revisión de código. Cando collín a un axente reescribindo un test para que pasase, revertín o cambio, arranxei o bug e engadín unha regra: os tests só cambian cando cambia o requisito. Agora estou a desenvolver unha función cun LLM que axuda aos xogadores a atopar un partido describindo o que queren en linguaxe natural, como \"un partido de pádel tranquilo preto de min esta fin de semana\". Probareina con usuarios nunha versión posterior."
+      },
+      "outcome": {
+        "en": "the biggest lesson was that the hardest part of casual sport is getting people to commit and turn up. Most of my design decisions came back to that, and the smallest details often made the most difference to whether a game went ahead. Next, I'm building a calendar view for player profiles and getting the LLM game finder ready for its first round of testing.",
+        "es": "la mayor lección fue que lo más difícil del deporte informal es conseguir que la gente se comprometa y aparezca. La mayoría de mis decisiones de diseño volvían a eso, y los detalles más pequeños solían ser los que más influían en que un partido se jugara o no. Ahora estoy creando una vista de calendario para los perfiles de los jugadores y preparando el buscador de partidos con LLM para su primera ronda de pruebas.",
+        "gz": "a maior lección foi que o máis difícil do deporte informal é conseguir que a xente se comprometa e apareza. A maioría das miñas decisións de deseño volvían a iso, e os detalles máis pequenos adoitaban ser os que máis influían en que un partido se xogase ou non. Agora estou a crear unha vista de calendario para os perfís dos xogadores e a preparar o buscador de partidos con LLM para a súa primeira rolda de probas."
+      },
+      "screenshots": [
+        {
+          "src": "/images/case-studies/pickup/01.png",
+          "alt": {
+            "en": "Landing page (desktop design)",
+            "es": "Página de inicio (diseño de escritorio)",
+            "gz": "Páxina de inicio (deseño de escritorio)"
+          },
+          "annotations": [
+            {
+              "target": {
+                "x": 48.9,
+                "y": 70
+              },
+              "label": {
+                "x": 48.9,
+                "y": 86
+              },
+              "title": {
+                "en": "Players I interviewed came with one of two goals, so the landing page offers exactly those: find a game or start one.",
+                "es": "Los jugadores que entrevisté llegaban con uno de dos objetivos, así que la página de inicio ofrece exactamente eso: buscar un partido o crear uno.",
+                "gz": "Os xogadores que entrevistei chegaban cun de dous obxectivos, así que a páxina de inicio ofrece exactamente iso: buscar un partido ou crear un."
+              }
+            }
+          ]
+        },
+        {
+          "src": "/images/case-studies/pickup/02.png",
+          "alt": {
+            "en": "Find a game: location dropdown (desktop design)",
+            "es": "Buscar un partido: selector de ubicación (diseño de escritorio)",
+            "gz": "Buscar un partido: selector de localización (deseño de escritorio)"
+          },
+          "annotations": [
+            {
+              "target": {
+                "x": 59.4,
+                "y": 26
+              },
+              "label": {
+                "x": 80,
+                "y": 36
+              },
+              "title": {
+                "en": "Location comes first, because which sports have games depends on the city. Streamlining the user-journey is very important here.",
+                "es": "La ubicación va primero, porque los deportes con partidos disponibles dependen de la ciudad. Simplificar el recorrido del usuario es muy importante aquí.",
+                "gz": "A localización vai primeiro, porque os deportes con partidos dispoñibles dependen da cidade. Simplificar o percorrido do usuario é moi importante aquí."
+              }
+            },
+            {
+              "target": {
+                "x": 33.2,
+                "y": 25.5
+              },
+              "label": {
+                "x": 15,
+                "y": 56
+              },
+              "title": {
+                "en": "Questions in place of form labels, in a casual tone that matches the non-competitive games. Asking 'where do you want to play?' tells users what to do at each step, without needing to read a label and work out what it wants. It also sounds like how players actually talk to each other when arranging a game, which helps casual and newer players feel the app is for them. And a clear question makes a clear accessible label, so is screen reader friendly!",
+                "es": "Preguntas en lugar de etiquetas de formulario, con un tono informal que encaja con los partidos no competitivos. Preguntar '¿dónde quieres jugar?' indica a los usuarios qué hacer en cada paso, sin tener que leer una etiqueta y averiguar qué pide. Además, suena a cómo hablan realmente los jugadores entre sí al organizar un partido, lo que ayuda a que los jugadores ocasionales y los nuevos sientan que la app es para ellos. Y una pregunta clara es también una etiqueta accesible clara, ¡así que funciona bien con lectores de pantalla!",
+                "gz": "Preguntas en lugar de etiquetas de formulario, cun ton informal que encaixa cos partidos non competitivos. Preguntar 'onde queres xogar?' indica aos usuarios que facer en cada paso, sen ter que ler unha etiqueta e descubrir que pide. Ademais, soa a como falan realmente os xogadores entre eles ao organizar un partido, o que axuda a que os xogadores ocasionais e os novos sintan que a app é para eles. E unha pregunta clara é tamén unha etiqueta accesible clara, así que funciona ben cos lectores de pantalla!"
+              }
+            }
+          ]
+        },
+        {
+          "src": "/images/case-studies/pickup/04.png",
+          "alt": {
+            "en": "Find a game: sport selection (desktop design)",
+            "es": "Buscar un partido: selección de deporte (diseño de escritorio)",
+            "gz": "Buscar un partido: selección de deporte (deseño de escritorio)"
+          },
+          "annotations": [
+            {
+              "target": {
+                "x": 55.5,
+                "y": 45.6
+              },
+              "label": {
+                "x": 13,
+                "y": 73
+              },
+              "title": {
+                "en": "A dead end turns into an action. I wanted to keep potential players moving through the app, and to show them how pickup works as they go. It's central to the product since players shouldn't hit any gatekeeping, and the design and content choices need to reflect that.",
+                "es": "Un callejón sin salida se convierte en una acción. Quería que los posibles jugadores siguieran avanzando por la app y mostrarles cómo funciona pickup sobre la marcha. Es fundamental para el producto, ya que los jugadores no deberían encontrarse con ninguna barrera, y las decisiones de diseño y contenido deben reflejarlo.",
+                "gz": "Un camiño sen saída convértese nunha acción. Quería que os posibles xogadores seguisen avanzando pola app e amosarlles como funciona pickup sobre a marcha. É fundamental para o produto, xa que os xogadores non deberían atopar ningunha barreira, e as decisións de deseño e contido deben reflectilo."
+              }
+            }
+          ]
+        },
+        {
+          "src": "/images/case-studies/pickup/06.png",
+          "alt": {
+            "en": "Start a game screen (desktop design)",
+            "es": "Pantalla para empezar un partido (diseño de escritorio)",
+            "gz": "Pantalla para comezar un partido (deseño de escritorio)"
+          },
+          "annotations": [
+            {
+              "target": {
+                "x": 56.4,
+                "y": 59.7
+              },
+              "label": {
+                "x": 88,
+                "y": 45
+              },
+              "title": {
+                "en": "communication must be handled on platform, and should replicate the interactions players usually have on whatsapp, telegram etc.",
+                "es": "la comunicación debe gestionarse dentro de la plataforma y replicar las interacciones que los jugadores suelen tener en whatsapp, telegram, etc.",
+                "gz": "a comunicación debe xestionarse dentro da plataforma e replicar as interaccións que os xogadores adoitan ter en whatsapp, telegram, etc."
+              }
+            },
+            {
+              "target": {
+                "x": 63,
+                "y": 73.3
+              },
+              "label": {
+                "x": 63,
+                "y": 88
+              },
+              "title": {
+                "en": "allowing regular players easy options to start new games via template.",
+                "es": "ofrece a los jugadores habituales opciones sencillas para empezar nuevos partidos con plantillas.",
+                "gz": "ofrece aos xogadores habituais opcións sinxelas para comezar novos partidos con modelos."
+              }
+            }
+          ]
+        },
+        {
+          "src": "/images/case-studies/pickup/07.png",
+          "alt": {
+            "en": "Find a game: games list for the chosen city and sport (desktop design)",
+            "es": "Buscar un partido: lista de partidos para la ciudad y el deporte elegidos (diseño de escritorio)",
+            "gz": "Buscar un partido: lista de partidos para a cidade e o deporte escollidos (deseño de escritorio)"
+          },
+          "annotations": [
+            {
+              "target": {
+                "x": 20.9,
+                "y": 38.6
+              },
+              "label": {
+                "x": 49,
+                "y": 64
+              },
+              "title": {
+                "en": "Results are split into today and upcoming, since most casual games are arranged on the day / on the fly, and players mainly want to know what they can join now. It also matches the calendar view I'm building for user profiles, which arranges games by date and sport, so players see the same structure wherever they look at their games.",
+                "es": "Los resultados se dividen en hoy y próximos, ya que la mayoría de los partidos informales se organizan el mismo día / sobre la marcha, y los jugadores quieren saber sobre todo a qué pueden unirse ahora. También coincide con la vista de calendario que estoy creando para los perfiles de usuario, que organiza los partidos por fecha y deporte, así que los jugadores ven la misma estructura dondequiera que consulten sus partidos.",
+                "gz": "Os resultados divídense en hoxe e próximos, xa que a maioría dos partidos informais organízanse o mesmo día / sobre a marcha, e os xogadores queren saber sobre todo a que se poden unir agora. Tamén coincide coa vista de calendario que estou a crear para os perfís de usuario, que organiza os partidos por data e deporte, así que os xogadores ven a mesma estrutura onde queira que consulten os seus partidos."
+              }
+            }
+          ]
+        },
+        {
+          "src": "/images/case-studies/pickup/08.png",
+          "alt": {
+            "en": "Database schema (Supabase)",
+            "es": "Esquema de la base de datos (Supabase)",
+            "gz": "Esquema da base de datos (Supabase)"
+          },
+          "annotations": [
+            {
+              "target": {
+                "x": 18.8,
+                "y": 36.3
+              },
+              "label": {
+                "x": 14,
+                "y": 16
+              },
+              "title": {
+                "en": "Tracking when players join or drop out, so organisers know who's coming.",
+                "es": "Registra cuándo los jugadores se apuntan o se borran, para que los organizadores sepan quién viene.",
+                "gz": "Rexistra cando os xogadores se apuntan ou se borran, para que os organizadores saiban quen vén."
+              }
+            },
+            {
+              "target": {
+                "x": 42.4,
+                "y": 88.6
+              },
+              "label": {
+                "x": 12.5,
+                "y": 77.5
+              },
+              "title": {
+                "en": "A join table recording which sports each venue supports, which is what powers 'games available' and 'no games available' in the find-a-game flow.",
+                "es": "Una tabla de unión que registra qué deportes admite cada instalación, y es lo que hace funcionar 'partidos disponibles' y 'no hay partidos disponibles' en el flujo de buscar un partido.",
+                "gz": "Unha táboa de unión que rexistra que deportes admite cada instalación, e é o que fai funcionar 'partidos dispoñibles' e 'non hai partidos dispoñibles' no fluxo de buscar un partido."
+              }
+            },
+            {
+              "target": {
+                "x": 41.5,
+                "y": 50.7
+              },
+              "label": {
+                "x": 87.3,
+                "y": 21.4
+              },
+              "title": {
+                "en": "Templates let regular groups reuse a game's sport, venue, duration and player numbers, behind the 'save template' option.",
+                "es": "Las plantillas permiten a los grupos habituales reutilizar el deporte, la instalación, la duración y el número de jugadores de un partido, gracias a la opción 'guardar plantilla'.",
+                "gz": "Os modelos permiten aos grupos habituais reutilizar o deporte, a instalación, a duración e o número de xogadores dun partido, grazas á opción 'gardar modelo'."
+              }
+            },
+            {
+              "target": {
+                "x": 84.8,
+                "y": 74.3
+              },
+              "label": {
+                "x": 83,
+                "y": 90
+              },
+              "title": {
+                "en": "Game times are stored with a timezone per city, so start times stay correct across locations.",
+                "es": "Las horas de los partidos se guardan con una zona horaria por ciudad, para que las horas de inicio sean correctas en cualquier lugar.",
+                "gz": "As horas dos partidos gárdanse cunha zona horaria por cidade, para que as horas de inicio sexan correctas en calquera lugar."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

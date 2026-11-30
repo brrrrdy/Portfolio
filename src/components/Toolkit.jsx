@@ -3,6 +3,7 @@ import { useLanguage } from "../contexts/languageContext";
 import projectsData from "../content/projects.json";
 import toolkitContent from "../content/toolkit.json";
 import techLogos from "../content/techLogos";
+import { projectTypeFilters } from "../content/projectFilters";
 
 function MobileFilterOption({ tech, isSelected, isProjectType, onToggle }) {
   return (
@@ -50,7 +51,6 @@ function Toolkit({
 
   // Extract all unique tags from all projects, excluding 'Game'
   const allTags = projects.flatMap((project) => project.tags);
-  const projectTypeFilters = ["Game", "Website"];
   const uniqueTechnologies = [...new Set(allTags)]
     .filter((tech) => tech !== "Game")
     .sort();

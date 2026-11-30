@@ -7,6 +7,8 @@ function Layout() {
   const location = useLocation();
 
   useEffect(() => {
+    // Links like /case-studies#pickup scroll to their own target
+    if (location.hash) return;
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;

@@ -78,6 +78,7 @@
 .nav-link {
   color: var(--dark-text);
   text-decoration: none;
+  white-space: nowrap;
   font-weight: 700;
   padding: 0.5rem 1rem;
   border-radius: 0.25rem;
@@ -332,6 +333,32 @@
    RESPONSIVE STYLES
 ======================================== */
 
+/* Tablets (incl. iPad landscape) - collapse to burger before the
+   desktop links run out of room and wrap onto two lines */
+@media (max-width: 1200px) {
+  /* Hide desktop nav and show burger menu */
+  .nav-links-desktop {
+    display: none;
+  }
+
+  /* Show mobile home button */
+  .mobile-home-button {
+    display: flex;
+  }
+
+  .burger-menu-button {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: block;
+    left: auto;
+    right: 0;
+    width: 50%;
+    max-width: 360px;
+  }
+}
+
 /* Tablet and below - 768px */
 @media (max-width: 768px) {
   .top-nav-container {
@@ -355,29 +382,9 @@
     padding: 0.5rem 0.75rem; /* ← ADJUST PADDING */
   }
 
-  /* Hide desktop nav and show burger menu */
-  .nav-links-desktop {
-    display: none;
-  }
-
-  /* Show mobile home button */
-  .mobile-home-button {
-    display: flex;
-  }
-
-  .burger-menu-button {
-    display: flex;
-  }
-
-  .mobile-menu {
-    display: block;
-  }
-
   /* Mobile burger menu takes 50% width */
   .mobile-menu {
-    left: auto;
-    right: 0;
-    width: 50%;
+    max-width: none;
   }
 
   /* ← ADJUST BURGER MENU LINK PADDING */

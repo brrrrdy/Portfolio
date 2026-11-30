@@ -30,6 +30,7 @@ function TopNav() {
     { href: "#home", text: content.home, type: "scroll" },
     { href: "#about", text: content.about, type: "scroll" },
     { href: "#projects", text: content.projects, type: "scroll" },
+    { href: "/case-studies", text: content.caseStudies, type: "navigate" },
     { href: "#toolkit", text: content.toolkit, type: "scroll" },
     { href: "/contact", text: content.contact, type: "navigate" },
   ];

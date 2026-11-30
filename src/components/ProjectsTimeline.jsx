@@ -2,27 +2,22 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../contexts/languageContext";
 import projectsData from "../content/projects.json";
+import caseStudiesData from "../content/caseStudies.json";
+import { matchesFilter } from "../content/projectFilters";
 import { projectImages } from "../assets/images/projectImages";
 import Section from "./ui/Section";
 import Toolkit from "./Toolkit";
+
+// Project id -> case study slug, for the "view case study" links
+const caseStudySlugs = Object.fromEntries(
+  caseStudiesData.caseStudies.map((study) => [study.projectId, study.slug]),
+);
 
 function ProjectsTimeline() {
   const { language } = useLanguage();
   const ui = projectsData.ui[language] || projectsData.ui.en;
   const [selectedTechs, setSelectedTechs] = useState([]);
   const [isExpanded, setIsExpanded] = useState(false);
-
-  const matchesFilter = (project, filter) => {
-    if (filter === "Game") {
-      return project.tags.includes("Game");
-    }
-
-    if (filter === "Website") {
-      return !project.tags.includes("Game");
-    }
-
-    return project.tags.includes(filter);
-  };
 
   const filteredProjects = projectsData.projects
     .filter((project) =>
@@ -75,14 +70,25 @@ function ProjectsTimeline() {
                       )}
                     </a>
                     <div className="timeline-details">
-                      <a
-                        href={projectUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="timeline-title"
-                      >
-                        {title}
-                      </a>
+                      <div className="timeline-title-row">
+                        <a
+                          href={projectUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="timeline-title"
+                        >
+                          {title}
+                        </a>
+                        {caseStudySlugs[project.id] && (
+                          <Link
+                            to={`/case-studies#${caseStudySlugs[project.id]}`}
+                            className="timeline-case-study-link"
+                          >
+                            {ui.viewCaseStudy}
+                            <span aria-hidden="true"> →</span>
+                          </Link>
+                        )}
+                      </div>
                       <p className="timeline-description">{description}</p>
                       <div className="timeline-tags">
                         {project.tags.map((tag) => (

@@ -5,24 +5,13 @@ import projectsData from "../content/projects.json";
 import Card from "./ui/Card";
 import Section from "./ui/Section";
 import Toolkit from "./Toolkit";
+import { matchesFilter } from "../content/projectFilters";
 
 function Projects() {
   const { language } = useLanguage();
   const { projects } = projectsData;
   const ui = projectsData.ui[language] || projectsData.ui.en;
   const [selectedTechs, setSelectedTechs] = useState([]);
-
-  const matchesSelectedFilter = (project, filter) => {
-    if (filter === "Game") {
-      return project.tags.includes("Game");
-    }
-
-    if (filter === "Website") {
-      return !project.tags.includes("Game");
-    }
-
-    return project.tags.includes(filter);
-  };
 
   // shuffle array and get random projects
   const getRandomProjects = (projectsArray, count) => {
@@ -36,7 +25,7 @@ function Projects() {
   if (selectedTechs && selectedTechs.length > 0) {
     // filter projects that include all selected techs
     const filteredProjects = projects.filter((project) =>
-      selectedTechs.every((tech) => matchesSelectedFilter(project, tech)),
+      selectedTechs.every((tech) => matchesFilter(project, tech)),
     );
     displayProjects = getRandomProjects(filteredProjects, 4);
   } else {

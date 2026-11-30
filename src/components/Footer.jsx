@@ -15,6 +15,7 @@ function Footer() {
     { href: "#about", text: content.about },
     { href: "#projects", text: content.projects },
     { href: "#toolkit", text: content.toolkit },
+    { href: "/case-studies", text: content.caseStudies },
     { href: "/contact", text: content.contact },
   ];
 

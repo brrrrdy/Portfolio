@@ -1,0 +1,498 @@
+#case-studies {
+  scroll-margin-top: 80px;
+  padding-top: 3rem;
+}
+
+.case-studies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.case-studies-empty {
+  width: 100%;
+  max-width: 1200px;
+  color: var(--dark-text);
+}
+
+.case-study {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  /* Desktop: screenshots sit under the product image, beside the text */
+  grid-template-areas:
+    "image body"
+    "shots body";
+  grid-template-rows: auto 1fr;
+  gap: 2rem;
+  padding: 1.5rem;
+  border: 2px solid var(--card-border);
+  color: var(--dark-text);
+  scroll-margin-top: 80px;
+}
+
+.case-study-image {
+  grid-area: image;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border: 2px solid var(--card-border);
+  box-shadow: 6px 6px 0 var(--card-shadow);
+}
+
+.case-study-body {
+  grid-area: body;
+}
+
+.case-study-screenshots {
+  grid-area: shots;
+  align-self: start;
+}
+
+.case-study-screenshots h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem 0;
+}
+
+.case-study-screenshots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.case-study-screenshots-grid button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid var(--card-border);
+  background: none;
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.case-study-screenshots-grid button:hover,
+.case-study-screenshots-grid button:focus-visible {
+  transform: translateY(-2px);
+}
+
+.case-study-screenshots-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.case-study-body h2,
+#case-studies .intro-box {
+  /* Clear the fixed top nav when scrolled to from "view case study" */
+  scroll-margin-top: 80px;
+}
+
+.case-study-body h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+}
+
+.case-study-summary {
+  line-height: 1.6;
+  margin: 0 0 1.5rem 0;
+}
+
+.case-study-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 0 0 1.5rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.case-study-meta dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.35rem;
+}
+
+.case-study-meta dd {
+  margin: 0;
+}
+
+.case-study-section {
+  margin-bottom: 1.25rem;
+}
+
+.case-study-section h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.4rem 0;
+}
+
+.case-study-section p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.case-study-section p + p {
+  margin-top: 0.75rem;
+}
+
+.case-study-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Tablet: screenshots move below the text and links, full width */
+@media (max-width: 1200px) {
+  .case-study {
+    grid-template-areas:
+      "image body"
+      "shots shots";
+    grid-template-rows: auto auto;
+  }
+
+  .case-study-screenshots-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .case-study-screenshots-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-study {
+    grid-template-areas:
+      "image"
+      "body"
+      "shots";
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1rem;
+  }
+
+  .case-study-body h2 {
+    font-size: 1.3rem;
+  }
+}
+
+/* ========================================
+   SCREENSHOT LIGHTBOX + ANNOTATIONS
+======================================== */
+
+.lightbox-backdrop {
+  --annotation: #ff5a36;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 12, 20, 0.85);
+  backdrop-filter: blur(4px);
+  cursor: zoom-out;
+}
+
+.lightbox {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  cursor: default;
+}
+
+.lightbox-stage {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+}
+
+.lightbox-frame {
+  position: relative;
+  line-height: 0;
+}
+
+.lightbox-frame .lightbox-image {
+  display: block;
+  max-width: min(1100px, calc(100vw - 8rem));
+  max-height: calc(100vh - 8rem);
+  width: auto;
+  height: auto;
+  border: 2px solid var(--card-border);
+}
+
+/* Active annotation: fade the screenshot so the annotation stands out */
+.lightbox-image {
+  transition: filter 0.35s ease;
+}
+
+.lightbox-frame.has-active .lightbox-image {
+  filter: saturate(0.2) brightness(0.55);
+}
+
+/* Other annotations step back while one is active */
+.lightbox-frame.has-active .annotation-callout:not(.active),
+.lightbox-frame.has-active .annotation-target:not(.active),
+.lightbox-frame.has-active .annotation-arrow:not(.active) {
+  opacity: 0.35;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  font-family: inherit;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -2.75rem;
+  right: 0;
+  font-size: 2.25rem;
+}
+
+.lightbox-nav {
+  font-size: 3rem;
+  padding: 0 0.25rem;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover,
+.lightbox-close:focus-visible,
+.lightbox-nav:focus-visible {
+  color: var(--annotation);
+  transform: scale(1.1);
+}
+
+.lightbox-caption {
+  display: flex;
+  gap: 1rem;
+  margin: 0.75rem 0 0 0;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.lightbox-count {
+  opacity: 0.7;
+}
+
+/* Arrow from the callout to the point on the image */
+.annotation-defs {
+  position: absolute;
+  color: var(--annotation);
+}
+
+.annotation-arrow {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.annotation-arrow line {
+  stroke: var(--annotation);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+  opacity: 0.85;
+  transition: opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.annotation-arrow.active line {
+  opacity: 1;
+  stroke-width: 3.5;
+}
+
+/* Ring marking the target spot */
+.annotation-target {
+  position: absolute;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--annotation);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35);
+}
+
+.annotation-target.active {
+  animation: annotation-pulse 1.4s ease-out infinite;
+}
+
+@keyframes annotation-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 90, 54, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(255, 90, 54, 0);
+  }
+}
+
+/* Clickable callout label */
+.annotation-callout {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  /* Keep labels at their natural width near the image edges instead of
+     letting them shrink to one word per line; never wider than ~1/5 of
+     the image so they don't cover too much of it */
+  width: max-content;
+  max-width: min(240px, 22%);
+  padding: 0.4rem 0.7rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  text-align: left;
+  color: #fff;
+  background: rgba(20, 16, 26, 0.92);
+  border: 2px solid var(--annotation);
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.annotation-callout:hover,
+.annotation-callout:focus-visible {
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+.annotation-callout.active {
+  background: var(--annotation);
+  z-index: 1;
+}
+
+.annotation-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #14101a;
+  background: var(--annotation);
+}
+
+.annotation-callout.active .annotation-number {
+  background: #fff;
+}
+
+.annotation-title {
+  font-weight: 600;
+}
+
+.annotation-note {
+  flex-basis: 100%;
+  font-size: 0.8rem;
+}
+
+/* Dev-only coordinate readout for placing annotations */
+.coord-readout {
+  position: absolute;
+  transform: translate(12px, 12px);
+  padding: 0.2rem 0.45rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: pre;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Numbered list of annotations, only shown on phones */
+.annotation-legend {
+  display: none;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  margin: 0.75rem 0 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.annotation-legend button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  color: #fff;
+  background: rgba(20, 16, 26, 0.92);
+  border: 2px solid var(--annotation);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.annotation-legend button.active {
+  background: var(--annotation);
+}
+
+.annotation-legend button.active .annotation-number {
+  background: #fff;
+}
+
+@media (max-width: 768px) {
+  .lightbox-frame .lightbox-image {
+    max-width: calc(100vw - 2rem);
+  }
+
+  .lightbox-stage {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* On phones, prev/next sit under the image instead of beside it */
+  .lightbox-nav {
+    order: 1;
+    font-size: 2.5rem;
+  }
+
+  /* Phones: callouts shrink to a numbered badge on the image; the
+     labels and notes move to the list under the image */
+  .annotation-callout {
+    padding: 2px;
+    border-radius: 50%;
+  }
+
+  .annotation-callout .annotation-title,
+  .annotation-callout .annotation-note {
+    display: none;
+  }
+
+  .annotation-legend {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .annotation-target.active {
+    animation: none;
+  }
+}

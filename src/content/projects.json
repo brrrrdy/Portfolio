@@ -3,17 +3,20 @@
     "en": {
       "myProjects": "projects",
       "myProjectsThatUse": "my projects that use",
-      "seeAllProjects": "see all my projects"
+      "seeAllProjects": "see all my projects",
+      "viewCaseStudy": "view case study"
     },
     "es": {
       "myProjects": "proyectos",
       "myProjectsThatUse": "mis proyectos que usan",
-      "seeAllProjects": "ver todos mis proyectos"
+      "seeAllProjects": "ver todos mis proyectos",
+      "viewCaseStudy": "ver caso de estudio"
     },
     "gz": {
       "myProjects": "proxectos",
       "myProjectsThatUse": "os meus proxectos que usan",
-      "seeAllProjects": "ver todos os meus proxectos"
+      "seeAllProjects": "ver todos os meus proxectos",
+      "viewCaseStudy": "ver caso de estudo"
     }
   },
   "pageCopy": {
