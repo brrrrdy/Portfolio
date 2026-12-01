@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import "../../styles/lightbox.css";
 
 const pick = (field, language) => field?.[language] || field?.en || "";
 
