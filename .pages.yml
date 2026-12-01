@@ -1,0 +1,1000 @@
+# Pages CMS config (https://pagescms.org) for editing the text in src/content/*.json.
+# merge: true keeps any keys not listed here; non-text data is also listed as hidden
+# fields so it survives saves inside lists.
+settings:
+  content:
+    merge: true
+content:
+- name: hero
+  label: Hero
+  type: file
+  path: src/content/hero.json
+  format: json
+  fields:
+  - name: en
+    label: English
+    type: object
+    fields:
+    - name: headerTitle
+      label: Name / title
+      type: string
+    - name: headerSubtitle
+      label: Intro (before the typing phrases)
+      type: string
+    - name: headerLink
+      label: Contact button text
+      type: string
+    - name: headerLink2
+      label: LinkedIn link text
+      type: string
+    - name: headerLink3
+      label: GitHub link text
+      type: string
+    - name: typingPhrases
+      label: Typing phrases
+      type: string
+      list: true
+      description: Phrases typed out after the intro. The Deportivo and monsters phrases get their colour
+        and link by exact text (Hero.jsx), so editing those two removes the effect.
+  - name: es
+    label: Español
+    type: object
+    fields:
+    - name: headerTitle
+      label: Name / title
+      type: string
+    - name: headerSubtitle
+      label: Intro (before the typing phrases)
+      type: string
+    - name: headerLink
+      label: Contact button text
+      type: string
+    - name: headerLink2
+      label: LinkedIn link text
+      type: string
+    - name: headerLink3
+      label: GitHub link text
+      type: string
+    - name: typingPhrases
+      label: Typing phrases
+      type: string
+      list: true
+      description: Phrases typed out after the intro. The Deportivo and monsters phrases get their colour
+        and link by exact text (Hero.jsx), so editing those two removes the effect.
+  - name: gz
+    label: Galego
+    type: object
+    fields:
+    - name: headerTitle
+      label: Name / title
+      type: string
+    - name: headerSubtitle
+      label: Intro (before the typing phrases)
+      type: string
+    - name: headerLink
+      label: Contact button text
+      type: string
+    - name: headerLink2
+      label: LinkedIn link text
+      type: string
+    - name: headerLink3
+      label: GitHub link text
+      type: string
+    - name: typingPhrases
+      label: Typing phrases
+      type: string
+      list: true
+      description: Phrases typed out after the intro. The Deportivo and monsters phrases get their colour
+        and link by exact text (Hero.jsx), so editing those two removes the effect.
+- name: about
+  label: About
+  type: file
+  path: src/content/about.json
+  format: json
+  fields:
+  - name: en
+    label: English
+    type: object
+    fields:
+    - name: body
+      label: Body
+      type: text
+    - name: technologiesLabel
+      label: Technologies label
+      type: string
+  - name: es
+    label: Español
+    type: object
+    fields:
+    - name: body
+      label: Body
+      type: text
+    - name: technologiesLabel
+      label: Technologies label
+      type: string
+  - name: gz
+    label: Galego
+    type: object
+    fields:
+    - name: body
+      label: Body
+      type: text
+    - name: technologiesLabel
+      label: Technologies label
+      type: string
+- name: projects
+  label: Projects
+  type: file
+  path: src/content/projects.json
+  format: json
+  fields:
+  - name: ui
+    label: Projects section text
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: object
+      fields:
+      - name: myProjects
+        label: My projects
+        type: string
+      - name: myProjectsThatUse
+        label: My projects that use
+        type: string
+      - name: seeAllProjects
+        label: See all projects
+        type: string
+      - name: viewCaseStudy
+        label: View case study
+        type: string
+    - name: es
+      label: Español
+      type: object
+      fields:
+      - name: myProjects
+        label: My projects
+        type: string
+      - name: myProjectsThatUse
+        label: My projects that use
+        type: string
+      - name: seeAllProjects
+        label: See all projects
+        type: string
+      - name: viewCaseStudy
+        label: View case study
+        type: string
+    - name: gz
+      label: Galego
+      type: object
+      fields:
+      - name: myProjects
+        label: My projects
+        type: string
+      - name: myProjectsThatUse
+        label: My projects that use
+        type: string
+      - name: seeAllProjects
+        label: See all projects
+        type: string
+      - name: viewCaseStudy
+        label: View case study
+        type: string
+  - name: pageCopy
+    label: All projects page text
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: object
+      fields:
+      - name: pageTitle
+        label: Page title
+        type: string
+      - name: intro
+        label: Intro
+        type: text
+      - name: tableHeaders
+        label: Table headers
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: description
+          label: Description
+          type: string
+        - name: tags
+          label: Tags
+          type: string
+        - name: year
+          label: Year
+          type: string
+        - name: github
+          label: GitHub
+          type: string
+    - name: es
+      label: Español
+      type: object
+      fields:
+      - name: pageTitle
+        label: Page title
+        type: string
+      - name: intro
+        label: Intro
+        type: text
+      - name: tableHeaders
+        label: Table headers
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: description
+          label: Description
+          type: string
+        - name: tags
+          label: Tags
+          type: string
+        - name: year
+          label: Year
+          type: string
+        - name: github
+          label: GitHub
+          type: string
+    - name: gz
+      label: Galego
+      type: object
+      fields:
+      - name: pageTitle
+        label: Page title
+        type: string
+      - name: intro
+        label: Intro
+        type: text
+      - name: tableHeaders
+        label: Table headers
+        type: object
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: description
+          label: Description
+          type: string
+        - name: tags
+          label: Tags
+          type: string
+        - name: year
+          label: Year
+          type: string
+        - name: github
+          label: GitHub
+          type: string
+  - name: projects
+    label: Projects
+    type: object
+    list: true
+    description: Edit the text only. Add or remove projects in the code, as they need ids, images and
+      tags.
+    fields:
+    - name: id
+      type: number
+      hidden: true
+    - name: title
+      label: Title
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: es
+        label: Español
+        type: string
+      - name: gz
+        label: Galego
+        type: string
+    - name: description
+      label: Description
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: text
+      - name: es
+        label: Español
+        type: text
+      - name: gz
+        label: Galego
+        type: text
+    - name: image
+      type: string
+      hidden: true
+    - name: tags
+      type: string
+      hidden: true
+      list: true
+    - name: HTMLlink
+      type: string
+      hidden: true
+      list: true
+    - name: ghPage
+      type: string
+      hidden: true
+      list: true
+    - name: featured
+      type: string
+      hidden: true
+      list: true
+    - name: year
+      type: number
+      hidden: true
+- name: caseStudies
+  label: Case studies
+  type: file
+  path: src/content/caseStudies.json
+  format: json
+  fields:
+  - name: pageCopy
+    label: Page text
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: object
+      fields:
+      - name: pageTitle
+        label: Page title
+        type: string
+      - name: intro
+        label: Intro
+        type: text
+      - name: role
+        label: Role
+        type: string
+      - name: year
+        label: Year
+        type: string
+      - name: stack
+        label: Stack
+        type: string
+      - name: challenge
+        label: Challenge
+        type: string
+      - name: approach
+        label: Approach
+        type: string
+      - name: outcome
+        label: Outcome
+        type: string
+      - name: viewLive
+        label: View live
+        type: string
+      - name: viewCode
+        label: View code
+        type: string
+      - name: empty
+        label: Message when there are no case studies
+        type: string
+      - name: screenshots
+        label: Screenshots heading
+        type: string
+      - name: enlarge
+        label: Enlarge button (screen readers)
+        type: string
+      - name: close
+        label: Close button (screen readers)
+        type: string
+      - name: previous
+        label: Previous button (screen readers)
+        type: string
+      - name: next
+        label: Next button (screen readers)
+        type: string
+    - name: es
+      label: Español
+      type: object
+      fields:
+      - name: pageTitle
+        label: Page title
+        type: string
+      - name: intro
+        label: Intro
+        type: text
+      - name: role
+        label: Role
+        type: string
+      - name: year
+        label: Year
+        type: string
+      - name: stack
+        label: Stack
+        type: string
+      - name: challenge
+        label: Challenge
+        type: string
+      - name: approach
+        label: Approach
+        type: string
+      - name: outcome
+        label: Outcome
+        type: string
+      - name: viewLive
+        label: View live
+        type: string
+      - name: viewCode
+        label: View code
+        type: string
+      - name: empty
+        label: Message when there are no case studies
+        type: string
+      - name: screenshots
+        label: Screenshots heading
+        type: string
+      - name: enlarge
+        label: Enlarge button (screen readers)
+        type: string
+      - name: close
+        label: Close button (screen readers)
+        type: string
+      - name: previous
+        label: Previous button (screen readers)
+        type: string
+      - name: next
+        label: Next button (screen readers)
+        type: string
+    - name: gz
+      label: Galego
+      type: object
+      fields:
+      - name: pageTitle
+        label: Page title
+        type: string
+      - name: intro
+        label: Intro
+        type: text
+      - name: role
+        label: Role
+        type: string
+      - name: year
+        label: Year
+        type: string
+      - name: stack
+        label: Stack
+        type: string
+      - name: challenge
+        label: Challenge
+        type: string
+      - name: approach
+        label: Approach
+        type: string
+      - name: outcome
+        label: Outcome
+        type: string
+      - name: viewLive
+        label: View live
+        type: string
+      - name: viewCode
+        label: View code
+        type: string
+      - name: empty
+        label: Message when there are no case studies
+        type: string
+      - name: screenshots
+        label: Screenshots heading
+        type: string
+      - name: enlarge
+        label: Enlarge button (screen readers)
+        type: string
+      - name: close
+        label: Close button (screen readers)
+        type: string
+      - name: previous
+        label: Previous button (screen readers)
+        type: string
+      - name: next
+        label: Next button (screen readers)
+        type: string
+  - name: caseStudies
+    label: Case studies
+    type: object
+    list: true
+    description: Edit the text only. Add or remove case studies, screenshots and annotations in the code.
+    fields:
+    - name: projectId
+      type: number
+      hidden: true
+    - name: slug
+      type: string
+      hidden: true
+    - name: role
+      label: Role
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: es
+        label: Español
+        type: string
+      - name: gz
+        label: Galego
+        type: string
+    - name: challenge
+      label: Challenge
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: text
+      - name: es
+        label: Español
+        type: text
+      - name: gz
+        label: Galego
+        type: text
+    - name: approach
+      label: Approach
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: text
+      - name: es
+        label: Español
+        type: text
+      - name: gz
+        label: Galego
+        type: text
+    - name: outcome
+      label: Outcome
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: text
+      - name: es
+        label: Español
+        type: text
+      - name: gz
+        label: Galego
+        type: text
+    - name: screenshots
+      label: Screenshots
+      type: object
+      list: true
+      fields:
+      - name: src
+        type: string
+        hidden: true
+      - name: alt
+        label: Caption / alt text
+        type: object
+        fields:
+        - name: en
+          label: English
+          type: string
+        - name: es
+          label: Español
+          type: string
+        - name: gz
+          label: Galego
+          type: string
+      - name: annotations
+        label: Annotations
+        type: object
+        list: true
+        fields:
+        - name: target
+          type: object
+          hidden: true
+          fields:
+          - name: x
+            type: number
+          - name: y
+            type: number
+        - name: label
+          type: object
+          hidden: true
+          fields:
+          - name: x
+            type: number
+          - name: y
+            type: number
+        - name: title
+          label: Annotation text
+          type: object
+          fields:
+          - name: en
+            label: English
+            type: text
+          - name: es
+            label: Español
+            type: text
+          - name: gz
+            label: Galego
+            type: text
+- name: toolkit
+  label: Toolkit
+  type: file
+  path: src/content/toolkit.json
+  format: json
+  fields:
+  - name: en
+    label: English
+    type: object
+    fields:
+    - name: myToolkit
+      label: My toolkit
+      type: string
+    - name: filterLabel
+      label: Filter label
+      type: string
+    - name: filterAll
+      label: Filter all
+      type: string
+    - name: filterByType
+      label: Filter by type
+      type: string
+    - name: filterByTech
+      label: Filter by tech
+      type: string
+    - name: filterExpand
+      label: Filter expand
+      type: string
+    - name: filterCollapse
+      label: Filter collapse
+      type: string
+  - name: es
+    label: Español
+    type: object
+    fields:
+    - name: myToolkit
+      label: My toolkit
+      type: string
+    - name: filterLabel
+      label: Filter label
+      type: string
+    - name: filterAll
+      label: Filter all
+      type: string
+    - name: filterByType
+      label: Filter by type
+      type: string
+    - name: filterByTech
+      label: Filter by tech
+      type: string
+    - name: filterExpand
+      label: Filter expand
+      type: string
+    - name: filterCollapse
+      label: Filter collapse
+      type: string
+  - name: gz
+    label: Galego
+    type: object
+    fields:
+    - name: myToolkit
+      label: My toolkit
+      type: string
+    - name: filterLabel
+      label: Filter label
+      type: string
+    - name: filterAll
+      label: Filter all
+      type: string
+    - name: filterByType
+      label: Filter by type
+      type: string
+    - name: filterByTech
+      label: Filter by tech
+      type: string
+    - name: filterExpand
+      label: Filter expand
+      type: string
+    - name: filterCollapse
+      label: Filter collapse
+      type: string
+- name: contact
+  label: Contact
+  type: file
+  path: src/content/contact.json
+  format: json
+  fields:
+  - name: en
+    label: English
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: intro
+      label: Intro
+      type: text
+    - name: emailLabel
+      label: Email label
+      type: string
+    - name: phoneLabel
+      label: Phone label
+      type: string
+    - name: locationLabel
+      label: Location label
+      type: string
+    - name: location
+      label: Location
+      type: string
+    - name: email
+      label: Email
+      type: object
+      fields:
+      - name: address
+        label: Email address
+        type: string
+    - name: phoneNumbers
+      label: Phone numbers
+      type: object
+      list: true
+      fields:
+      - name: country
+        label: Country
+        type: string
+      - name: number
+        label: Number (as displayed)
+        type: string
+      - name: telLink
+        label: Number for the call link
+        type: string
+        description: Digits only with country code, e.g. +34604049297
+      - name: flags
+        type: string
+        hidden: true
+        list: true
+  - name: es
+    label: Español
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: intro
+      label: Intro
+      type: text
+    - name: emailLabel
+      label: Email label
+      type: string
+    - name: phoneLabel
+      label: Phone label
+      type: string
+    - name: locationLabel
+      label: Location label
+      type: string
+    - name: location
+      label: Location
+      type: string
+    - name: email
+      label: Email
+      type: object
+      fields:
+      - name: address
+        label: Email address
+        type: string
+    - name: phoneNumbers
+      label: Phone numbers
+      type: object
+      list: true
+      fields:
+      - name: country
+        label: Country
+        type: string
+      - name: number
+        label: Number (as displayed)
+        type: string
+      - name: telLink
+        label: Number for the call link
+        type: string
+        description: Digits only with country code, e.g. +34604049297
+      - name: flags
+        type: string
+        hidden: true
+        list: true
+  - name: gz
+    label: Galego
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: intro
+      label: Intro
+      type: text
+    - name: emailLabel
+      label: Email label
+      type: string
+    - name: phoneLabel
+      label: Phone label
+      type: string
+    - name: locationLabel
+      label: Location label
+      type: string
+    - name: location
+      label: Location
+      type: string
+    - name: email
+      label: Email
+      type: object
+      fields:
+      - name: address
+        label: Email address
+        type: string
+    - name: phoneNumbers
+      label: Phone numbers
+      type: object
+      list: true
+      fields:
+      - name: country
+        label: Country
+        type: string
+      - name: number
+        label: Number (as displayed)
+        type: string
+      - name: telLink
+        label: Number for the call link
+        type: string
+        description: Digits only with country code, e.g. +34604049297
+      - name: flags
+        type: string
+        hidden: true
+        list: true
+- name: navbar
+  label: Navigation
+  type: file
+  path: src/content/navbar.json
+  format: json
+  fields:
+  - name: en
+    label: English
+    type: object
+    fields:
+    - name: home
+      label: Home
+      type: string
+    - name: about
+      label: About
+      type: string
+    - name: projects
+      label: Projects
+      type: string
+    - name: toolkit
+      label: Toolkit
+      type: string
+    - name: caseStudies
+      label: Case studies
+      type: string
+    - name: contact
+      label: Contact
+      type: string
+  - name: es
+    label: Español
+    type: object
+    fields:
+    - name: home
+      label: Home
+      type: string
+    - name: about
+      label: About
+      type: string
+    - name: projects
+      label: Projects
+      type: string
+    - name: toolkit
+      label: Toolkit
+      type: string
+    - name: caseStudies
+      label: Case studies
+      type: string
+    - name: contact
+      label: Contact
+      type: string
+  - name: gz
+    label: Galego
+    type: object
+    fields:
+    - name: home
+      label: Home
+      type: string
+    - name: about
+      label: About
+      type: string
+    - name: projects
+      label: Projects
+      type: string
+    - name: toolkit
+      label: Toolkit
+      type: string
+    - name: caseStudies
+      label: Case studies
+      type: string
+    - name: contact
+      label: Contact
+      type: string
+- name: footer
+  label: Footer
+  type: file
+  path: src/content/footer.json
+  format: json
+  fields:
+  - name: en
+    label: English
+    type: object
+    fields:
+    - name: copyright
+      label: Copyright
+      type: string
+    - name: about
+      label: About
+      type: string
+    - name: projects
+      label: Projects
+      type: string
+    - name: toolkit
+      label: Toolkit
+      type: string
+    - name: caseStudies
+      label: Case studies
+      type: string
+    - name: contact
+      label: Contact
+      type: string
+    - name: connect
+      label: Connect
+      type: string
+  - name: es
+    label: Español
+    type: object
+    fields:
+    - name: copyright
+      label: Copyright
+      type: string
+    - name: about
+      label: About
+      type: string
+    - name: projects
+      label: Projects
+      type: string
+    - name: toolkit
+      label: Toolkit
+      type: string
+    - name: caseStudies
+      label: Case studies
+      type: string
+    - name: contact
+      label: Contact
+      type: string
+    - name: connect
+      label: Connect
+      type: string
+  - name: gz
+    label: Galego
+    type: object
+    fields:
+    - name: copyright
+      label: Copyright
+      type: string
+    - name: about
+      label: About
+      type: string
+    - name: projects
+      label: Projects
+      type: string
+    - name: toolkit
+      label: Toolkit
+      type: string
+    - name: caseStudies
+      label: Case studies
+      type: string
+    - name: contact
+      label: Contact
+      type: string
+    - name: connect
+      label: Connect
+      type: string
