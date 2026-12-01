@@ -24,18 +24,25 @@ export default function CaseStudies() {
     }))
     .filter((study) => study.project);
 
-  // Arriving from "view case study": the first case study scrolls to the
-  // intro blurb above it; later ones scroll to their project name
+  // Arriving from "view case study". Phones (stacked layout, image on top):
+  // scroll to the case study's image. Wider screens: the first case study
+  // scrolls to the intro blurb above it, later ones to their project name
   useEffect(() => {
     const slug = decodeURIComponent(hash.slice(1));
     const index = studies.findIndex((study) => study.slug === slug);
     if (index === -1) return;
 
     const scrollToTarget = () => {
+      const isStacked = window.matchMedia("(max-width: 768px)").matches;
+      const image = document.querySelector(
+        `#${CSS.escape(slug)} .case-study-image`,
+      );
       const target =
-        index === 0
-          ? document.querySelector("#case-studies .intro-box")
-          : document.getElementById(`${slug}-title`);
+        isStacked && image
+          ? image
+          : index === 0
+            ? document.querySelector("#case-studies .intro-box")
+            : document.getElementById(`${slug}-title`);
       target?.scrollIntoView({ block: "start" });
     };
 
@@ -63,6 +70,9 @@ export default function CaseStudies() {
               const image = projectImages[project.id];
               const liveUrl = project.ghPage?.[0];
               const codeUrl = project.HTMLlink?.[0];
+              // A case study can override the project's year and tags
+              const year = study.year || project.year;
+              const stack = study.stack?.length ? study.stack : project.tags;
 
               return (
                 <article key={slug} id={slug} className="case-study">
@@ -83,12 +93,12 @@ export default function CaseStudies() {
                       </div>
                       <div>
                         <dt>{content.year}</dt>
-                        <dd>{project.year}</dd>
+                        <dd>{year}</dd>
                       </div>
                       <div>
                         <dt>{content.stack}</dt>
                         <dd className="tags-container">
-                          {project.tags.map((tag) => (
+                          {stack.map((tag) => (
                             <span key={tag} className="tag">
                               {tag}
                             </span>

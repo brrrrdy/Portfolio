@@ -6,7 +6,7 @@
 .case-studies-list {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 3rem;
   width: 100%;
   max-width: 1200px;
 }
@@ -26,10 +26,14 @@
     "shots body";
   grid-template-rows: auto 1fr;
   gap: 2rem;
-  padding: 1.5rem;
-  border: 2px solid var(--card-border);
   color: var(--dark-text);
   scroll-margin-top: 80px;
+}
+
+/* Divider between case studies, matching the lines around Role/Year/Stack */
+.case-study + .case-study {
+  padding-top: 3rem;
+  border-top: 1px solid var(--card-border);
 }
 
 .case-study-image {
@@ -85,6 +89,7 @@
 }
 
 .case-study-body h2,
+.case-study-image,
 #case-studies .intro-box {
   /* Clear the fixed top nav when scrolled to from "view case study" */
   scroll-margin-top: 80px;
@@ -175,7 +180,6 @@
       "shots";
     grid-template-columns: 1fr;
     gap: 1.25rem;
-    padding: 1rem;
   }
 
   .case-study-body h2 {

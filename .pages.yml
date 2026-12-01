@@ -520,6 +520,15 @@ content:
       - name: gz
         label: Galego
         type: string
+    - name: year
+      label: Year
+      type: string
+      description: Optional, e.g. 2016–2017. Leave empty to use the project's year.
+    - name: stack
+      label: Stack
+      type: string
+      list: true
+      description: Optional. Leave empty to use the project's tags.
     - name: challenge
       label: Challenge
       type: object

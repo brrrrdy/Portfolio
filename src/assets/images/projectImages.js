@@ -11,6 +11,8 @@ import scrn_rps from "./proj_images/scrn_rps.webp";
 import scrn_etch from "./proj_images/scrn_etch.webp";
 import scrn_portfolio from "./proj_images/scrn_portfolio.webp";
 import scrn_pickup from "./proj_images/scrn_pickup.png";
+import scm_pub from "./proj_images/scm_pub.png";
+import exam_board from "./proj_images/exam_board.svg";
 import flagSpain from "./proj_images/Flag_of_Spain_Flat_Round_Corner-64x64.png";
 import flagGalicia from "./proj_images/Flag_of_Galicia_Flat_Round_Corner-64x64.png";
 import flagUK from "./proj_images/Flag_of_United_Kingdom_Flat_Round_Corner-64x64.png";
@@ -29,6 +31,8 @@ export const projectImages = {
   10: scrn_etch, // Etch-a-Sketch
   11: scrn_portfolio, // Portfolio Page
   12: scrn_pickup, // Pickup
+  13: scm_pub, // Academic research platform
+  14: exam_board, // Exam board training manuals
 };
 
 export const flagImages = {

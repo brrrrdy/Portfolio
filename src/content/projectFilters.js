@@ -4,11 +4,13 @@ import caseStudiesData from "./caseStudies.json";
 export const CASE_STUDY_FILTER = "Case study";
 export const projectTypeFilters = ["Game", "Website", CASE_STUDY_FILTER];
 
-const caseStudyProjectIds = new Set(
-  caseStudiesData.caseStudies.map((study) => study.projectId),
+// Project id -> case study slug
+const caseStudySlugs = Object.fromEntries(
+  caseStudiesData.caseStudies.map((study) => [study.projectId, study.slug]),
 );
 
-export const hasCaseStudy = (project) => caseStudyProjectIds.has(project.id);
+export const caseStudySlug = (project) => caseStudySlugs[project.id];
+export const hasCaseStudy = (project) => project.id in caseStudySlugs;
 
 // Shared by every list that uses the project filter
 export function matchesFilter(project, filter) {

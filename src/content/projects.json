@@ -290,6 +290,44 @@
       "ghPage": ["https://brrrrdy.github.io/Etch-a-Sketch/"],
       "featured": ["y"],
       "year": 2024
+    },
+    {
+      "id": 13,
+      "title": {
+        "en": "Academic research platform",
+        "es": "Plataforma de investigación académica",
+        "gz": "Plataforma de investigación académica"
+      },
+      "description": {
+        "en": "A subscription based research platform for a global academic publisher, bringing books, reference works and scholarly articles on one humanities subject into one place for students and researchers.",
+        "es": "Una plataforma de investigación por suscripción para una editorial académica internacional, que reúne en un solo lugar libros, obras de referencia y artículos académicos sobre una disciplina de humanidades para estudiantes e investigadores.",
+        "gz": "Unha plataforma de investigación por subscrición para unha editorial académica internacional, que reúne nun só lugar libros, obras de referencia e artigos académicos sobre unha disciplina de humanidades para estudantes e investigadores."
+      },
+      "image": "/images/proj_images/scm_pub.png",
+      "tags": ["UX writing", "XML", "Accessibility (WCAG)"],
+      "HTMLlink": [],
+      "ghPage": [],
+      "featured": ["n"],
+      "year": 2017
+    },
+    {
+      "id": 14,
+      "title": {
+        "en": "Exam Board Training Manuals and Style Guide",
+        "es": "Manuales de formación y guía de estilo para una entidad examinadora",
+        "gz": "Manuais de formación e guía de estilo para unha entidade examinadora"
+      },
+      "description": {
+        "en": "Training manuals, content guidelines and a house style for an exam board's examiners as they moved to web-first workflows.",
+        "es": "Manuales de formación, pautas de contenido y una guía de estilo para los correctores de una entidad examinadora en su paso a un trabajo centrado en la web.",
+        "gz": "Manuais de formación, pautas de contido e unha guía de estilo para os correctores dunha entidade examinadora no seu paso a un traballo centrado na web."
+      },
+      "image": "/images/proj_images/exam_board.svg",
+      "tags": ["UX writing", "Accessibility (WCAG)"],
+      "HTMLlink": [],
+      "ghPage": [],
+      "featured": ["n"],
+      "year": 2020
     }
   ]
 }

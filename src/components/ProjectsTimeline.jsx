@@ -2,16 +2,12 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../contexts/languageContext";
 import projectsData from "../content/projects.json";
-import caseStudiesData from "../content/caseStudies.json";
 import { matchesFilter } from "../content/projectFilters";
 import { projectImages } from "../assets/images/projectImages";
+import OptionalLink from "./ui/OptionalLink";
+import CaseStudyLink from "./ui/CaseStudyLink";
 import Section from "./ui/Section";
 import Toolkit from "./Toolkit";
-
-// Project id -> case study slug, for the "view case study" links
-const caseStudySlugs = Object.fromEntries(
-  caseStudiesData.caseStudies.map((study) => [study.projectId, study.slug]),
-);
 
 function ProjectsTimeline() {
   const { language } = useLanguage();
@@ -55,10 +51,8 @@ function ProjectsTimeline() {
                     {project.year}
                   </div>
                   <div className="timeline-entry">
-                    <a
+                    <OptionalLink
                       href={projectUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="timeline-thumbnail-link"
                     >
                       {projectImage ? (
@@ -68,26 +62,16 @@ function ProjectsTimeline() {
                           No image
                         </span>
                       )}
-                    </a>
+                    </OptionalLink>
                     <div className="timeline-details">
                       <div className="timeline-title-row">
-                        <a
+                        <OptionalLink
                           href={projectUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
                           className="timeline-title"
                         >
                           {title}
-                        </a>
-                        {caseStudySlugs[project.id] && (
-                          <Link
-                            to={`/case-studies#${caseStudySlugs[project.id]}`}
-                            className="timeline-case-study-link"
-                          >
-                            {ui.viewCaseStudy}
-                            <span aria-hidden="true"> →</span>
-                          </Link>
-                        )}
+                        </OptionalLink>
+                        <CaseStudyLink project={project} />
                       </div>
                       <p className="timeline-description">{description}</p>
                       <div className="timeline-tags">
