@@ -64,6 +64,7 @@
         "es": "fundador y desarrollador en solitario",
         "gz": "fundador e desenvolvedor en solitario"
       },
+      "stack": [],
       "challenge": {
         "en": "Casual sport is surprisingly hard to organise! In my local padel community in Monforte de Lemos, games are usually arranged over group chats, mostly in WhatsApp, and they often fell apart at the last minute. They are also hard to find if you weren't already in the right group. Most existing apps focus on competition, with rankings, leagues and skill levels, which puts off players who just want a relaxed game. I wanted to build something for them - a simple way to find a casual game nearby or start one, with no gatekeeping.",
         "es": "¡El deporte informal es sorprendentemente difícil de organizar! En mi comunidad local de pádel en Monforte de Lemos, los partidos se suelen organizar en chats de grupo, sobre todo en WhatsApp, y a menudo se caían a última hora. Además, son difíciles de encontrar si no estabas ya en el grupo adecuado. La mayoría de las apps existentes se centran en la competición, con rankings, ligas y niveles, lo que echa para atrás a los jugadores que solo quieren un partido tranquilo. Quería crear algo para ellos: una forma sencilla de encontrar un partido informal cerca o crear uno, sin barreras.",
@@ -311,9 +312,9 @@
       "projectId": 14,
       "slug": "exam-board-guides",
       "role": {
-        "en": "Resource Specialist",
-        "es": "Especialista en recursos",
-        "gz": "Especialista en recursos"
+        "en": "Product Specialist",
+        "es": "Especialista en producto",
+        "gz": "Especialista en producto"
       },
       "stack": [
         "Technical writing",
